@@ -1,0 +1,31 @@
+ガソリンスタンド疑似データの「本当の」設定（第2版。Rの推定コードと同じ形・同じ単位）
+
+可変利潤 = beta0 + beta1*LogPop + beta2*LogMenseki + beta3*LogIncome - delta*log(N) + rho*u_m
+固定費用 = alpha1*Self + alpha2*Major + alpha3*Open24h + alpha4*Service + alpha5*Roadside - sqrt(1-rho^2)*u_i
+可変利潤 > 固定費用 なら営業。LogPop=log(人口/100万), LogMenseki=log(面積/100km2), LogIncome=log(課税所得/1000)
+
+alpha_Self = -0.6
+alpha_Major = -0.5
+alpha_Open24h = -0.3
+alpha_Service = -0.4
+alpha_Roadside = -0.5
+beta0 (定数) = 5.089
+beta_LogPop = 1.0
+beta_LogMenseki = 0.4
+beta_LogIncome = 0.3
+delta = 1.6
+rho = 0.5
+
+読み方: delta が beta_LogPop (=1.0) と同じなら客を分け合うだけ。それを超える分が値下げ競争の効果。
+
+全体: 1459 市区町村, 候補地 10800, 営業SS 7824
+  SS数の分布(0〜8か所): [0, 49, 110, 158, 175, 229, 219, 230, 289]
+  SS過疎地(3か所以下): 317 市区町村 (21.7%)
+
+推定に使う人口5万人未満: 770 市町村
+  SS数の分布(0〜8か所): [0, 49, 110, 154, 152, 146, 81, 59, 19]
+  SS過疎地: 313 市町村
+
+【答え合わせ用】人口5万人未満のSS過疎地で固定費用の30%を補助（実現した誤差のもとで計算）
+  SS過疎地: 313 → 244 市町村
+  対象市町村のSS合計: 731 → 849 か所
